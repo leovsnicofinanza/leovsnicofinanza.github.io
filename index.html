@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herramientas Leo vs Nico</title>
+<meta name="claude:search" content="Calculadoras financieras gratuitas del canal Leo vs Nico: interés compuesto, pago mínimo de la tarjeta, gastos hormiga, fondo de emergencia y comisiones de fondos de inversión. Cambias las cifras y ves en una gráfica cómo le va a Leo frente a Nico. Fondo negro con curvas doradas y blancas, al estilo de los videos.">
+<meta name="description" content="Calculadoras gratis de Leo vs Nico: interés compuesto, pago mínimo, gastos hormiga, fondo de emergencia y comisiones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800;900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#080808;--ink:#fff;--mute:#a3a3a3;--line:#262626;--panel:#111;--gold:#F59E0B;--gold2:#FCD34D;--red:#EF4444}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;
+ background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:72px 72px}
+.band{padding-block:clamp(20px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:0;background:radial-gradient(ellipse 60% 120% at 50% -30%,rgba(255,255,255,.09),transparent 70%)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--mute)}
+.brand svg{flex:none}
+h1{font-weight:900;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:14px 0 8px;letter-spacing:-.02em}
+.lead{color:var(--mute);margin:0 0 20px;max-width:62ch}
+nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:11px 16px;border:1px solid var(--line);border-radius:999px;background:#0d0d0d;min-height:44px;display:flex;align-items:center;gap:8px}
+nav a span{color:var(--mute);font-weight:500;font-size:13px}
+nav a[aria-current=page]{border-color:var(--gold);background:rgba(245,158,11,.12)}
+nav a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+main .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+@media(max-width:820px){main .wrap{grid-template-columns:minmax(0,1fr)}#out{order:-1}}
+form{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px}
+form h2{font-size:17px;margin:0;font-weight:800}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute);font-weight:600}
+.field{display:flex;align-items:center;background:#0a0a0a;border:1px solid #333;border-radius:10px;padding:0 12px;min-height:46px}
+.field:focus-within{border-color:var(--gold)}
+.field b{color:var(--mute);font-weight:600;font-size:15px}
+input[type=number]{flex:1;width:100%;background:none;border:0;color:var(--ink);font:600 17px Inter,sans-serif;padding:10px 6px;outline:none}
+.check{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600;min-height:44px}
+.check input{width:20px;height:20px;accent-color:var(--gold)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:700 15px Inter,sans-serif;color:var(--ink);background:#1a1a1a;border:1px solid #333;border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
+button.gold{background:var(--gold);border-color:var(--gold);color:#080808}
+.hint{font-size:13px;color:var(--mute);margin:0}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fig{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(17,17,17,.85)}
+.fig.a{border-color:rgba(245,158,11,.55);background:rgba(245,158,11,.07)}
+.who{font-size:14px;font-weight:800;color:var(--mute)}
+.num{font-weight:900;font-size:clamp(28px,4.6vw,46px);line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.a .num{color:var(--gold)}.num.red{color:var(--red)}
+.sub{font-size:14px;color:var(--mute)}
+.verdict{font-size:clamp(18px,2.2vw,22px);font-weight:800;line-height:1.3;margin:16px 0 6px}
+.verdict em{font-style:normal;color:var(--gold)}
+#chart{width:100%;height:clamp(230px,34vw,340px);display:block;margin-top:6px}
+.rule{margin-top:18px;border:1.5px solid var(--gold);border-radius:14px;padding:16px 18px;background:linear-gradient(180deg,rgba(245,158,11,.10),rgba(245,158,11,.02))}
+.rule small{display:block;color:var(--gold2);font-weight:800;font-size:13px}
+.rule p{margin:4px 0 0;font-weight:800;font-size:19px;line-height:1.3}
+.rule a{color:var(--gold2)}
+footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+footer p{margin:0 0 6px;max-width:80ch}
+@media(prefers-reduced-motion:no-preference){.num{transition:color .2s}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="brand">
+   <svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><circle cx="9" cy="5" r="4" fill="none" stroke="#F59E0B" stroke-width="2"/><path d="M3 21v-6q0-4 6-4t6 4v6" fill="none" stroke="#F59E0B" stroke-width="2"/><circle cx="25" cy="5" r="4" fill="none" stroke="#fff" stroke-width="2"/><path d="M19 21q0-10 6-10t6 10" fill="none" stroke="#fff" stroke-width="2"/></svg>
+   Leo vs Nico · herramientas gratis
+  </div>
+  <h1 id="title">¿Cuánto te cuesta esperar para invertir?</h1>
+  <p class="lead" id="lead">Cambia las cifras y mira cómo le va a Leo frente a Nico.</p>
+  <nav id="tabs" aria-label="Herramientas"></nav>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap">
+  <form id="form" autocomplete="off"></form>
+  <section id="out" aria-live="polite">
+   <div class="figs">
+    <div class="fig a"><div class="who" id="aw">Leo</div><div class="num" id="av">$0</div><div class="sub" id="as"></div></div>
+    <div class="fig"><div class="who" id="bw">Nico</div><div class="num" id="bv">$0</div><div class="sub" id="bs"></div></div>
+   </div>
+   <p class="verdict" id="verdict"></p>
+   <svg id="chart" role="img" aria-label="Gráfica de Leo frente a Nico"></svg>
+   <div class="rule"><small id="rn">Regla Leo vs Nico</small><p id="rt"></p></div>
+  </section>
+ </div>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <p>Contenido educativo, no es asesoría financiera. Las cifras están en dólares (USD) y usan rendimientos constantes solo para ilustrar: el mercado real sube y baja. Las comisiones, tasas y reglas de pago mínimo cambian según el banco y el país.</p>
+  <p>Leo y Nico son personajes de ficción del canal. Cada calculadora reproduce el cálculo de su video.</p>
+ </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const usd=v=>(v<0?'−$':'$')+Math.round(Math.abs(v)).toLocaleString('en-US');
+const yrs=m=>{if(m<24)return m+(m===1?' mes':' meses');const y=m/12;return (Number.isInteger(y)?y:y.toFixed(1).replace('.',','))+(y===1?' año':' años')};
+
+// inversión con aporte mensual y capitalización mensual (igual que en los videos)
+function inv(aporte,tasa,desde,hasta,fin){
+ const r=tasa/100/12,pts=[[desde,0]];let v=0;
+ for(let m=0;m<(fin-desde)*12;m++){v=v*(1+r)+(desde+m/12<hasta?aporte:0);if((m+1)%12===0)pts.push([desde+(m+1)/12,v])}
+ return {v,pts};
+}
+// deuda: pago mínimo = % del saldo con intereses, con un piso; o pago fijo
+function deuda(B,tasa,minPct,piso,fijo){
+ const r=tasa/100;let m=0,I=0;const pts=[[0,B]],first=fijo||Math.max(piso,B*(1+r)*minPct/100);
+ while(B>0.005&&m<1200){const i=B*r,p=Math.min(B+i,fijo||Math.max(piso,(B+i)*minPct/100));if(p<=i&&!fijo&&false)break;B=B+i-p;I+=i;m++;if(m%3===0||B<=0.005)pts.push([m/12,Math.max(B,0)])}
+ return {m,I,pts,first,never:m>=1200};
+}
+
+const TOOLS=[
+{id:'interes',tab:'Interés compuesto',ep:'EP. 3',regla:1,
+ title:'¿Cuánto te cuesta esperar para invertir?',
+ lead:'Leo invierte unos años y para. Nico empieza tarde, pero no para. ¿Quién llega con más?',
+ rule:'Empieza antes, aunque sea poco.',
+ inputs:[['aporte','Aporte mensual',100,'$'],['tasa','Rendimiento anual',8,'%'],['li','Leo empieza a los',25,'años'],['ln','Leo invierte durante',10,'años'],['ni','Nico empieza a los',35,'años'],['fin','Edad final',65,'años']],
+ calc(v){const a=inv(v.aporte,v.tasa,v.li,v.li+v.ln,v.fin),b=inv(v.aporte,v.tasa,v.ni,v.fin,v.fin);
+  const pa=v.aporte*12*Math.max(0,Math.min(v.ln,v.fin-v.li)),pb=v.aporte*12*Math.max(0,v.fin-v.ni);
+  return {a:[usd(a.v),`Puso ${usd(pa)}`],b:[usd(b.v),`Puso ${usd(pb)}`],
+  verdict:a.v>=b.v?`Leo puso <em>${Math.round(pb/Math.max(pa,1)*10)/10}× menos</em> y aun así tiene ${usd(a.v-b.v)} más a los ${v.fin}.`:`Nico gana por ${usd(b.v-a.v)}: prueba que Leo invierta más años.`,
+  sa:a.pts,sb:b.pts,x:'Edad',nicoRed:false}}},
+{id:'tarjeta',tab:'Pago mínimo',ep:'EP. 4',regla:2,
+ title:'¿Cuánto te cuesta pagar el mínimo de la tarjeta?',
+ lead:'Misma deuda. Nico paga el mínimo; Leo paga una cantidad fija un poco mayor.',
+ rule:'Paga una cantidad fija, nunca el mínimo.',
+ inputs:[['B','Deuda',3000,'$'],['tasa','Interés mensual',3,'%'],['min','Pago mínimo (del saldo con intereses)',4,'%'],['piso','Pago mínimo de al menos',25,'$'],['fijo','Pago fijo de Leo',150,'$']],
+ calc(v){const a=deuda(v.B,v.tasa,v.min,v.piso,v.fijo),b=deuda(v.B,v.tasa,v.min,v.piso,0);
+  const bad=a.never||v.fijo<=v.B*v.tasa/100;
+  return {a:[bad?'Nunca':yrs(a.m),bad?'El pago fijo no cubre los intereses':`Intereses: ${usd(a.I)}`],b:[b.never?'Más de 100 años':yrs(b.m),`Intereses: ${usd(b.I)}`,true],
+  verdict:bad?'Con ese pago fijo la deuda nunca baja: súbelo por encima de los intereses del mes.':`El primer mínimo es ${usd(b.first)}. Pagando solo <em>${usd(v.fijo-b.first)} más</em>, Leo se ahorra ${usd(b.I-a.I)} de intereses y ${yrs(b.m-a.m)}.`,
+  sa:a.pts,sb:b.pts,x:'Años',nicoRed:true}}},
+{id:'hormiga',tab:'Gasto hormiga',ep:'EP. 5',regla:3,
+ title:'¿Cuánto te cuesta tu café de cada día?',
+ lead:'Nico se gasta un pequeño gusto diario. Leo invierte esa misma cantidad cada mes.',
+ rule:'Multiplica cada gasto diario por 30.',
+ inputs:[['dia','Gasto diario',5,'$'],['tasa','Rendimiento anual',8,'%'],['ini','Edad actual',25,'años'],['fin','Edad final',65,'años']],
+ calc(v){const mes=v.dia*30,a=inv(mes,v.tasa,v.ini,v.fin,v.fin),g=mes*12*(v.fin-v.ini);
+  const sb=[];for(let y=v.ini;y<=v.fin;y++)sb.push([y,mes*12*(y-v.ini)]);
+  return {a:[usd(a.v),`Invirtió ${usd(mes)} al mes`],b:[usd(g),`Se lo gastó en ${v.fin-v.ini} años`,true],
+  verdict:`${usd(v.dia)} al día son <em>${usd(mes)} al mes</em>. Invertidos, a los ${v.fin} valen ${usd(a.v)}.`,
+  sa:a.pts,sb,x:'Edad',nicoRed:true}}},
+{id:'fondo',tab:'Fondo de emergencia',ep:'EP. 6',regla:4,
+ title:'¿Cuánto te cuesta no tener fondo de emergencia?',
+ lead:'Llega un imprevisto. Leo paga con su fondo y lo vuelve a llenar; Nico lo pasa a la tarjeta y paga el mínimo.',
+ rule:'Antes de invertir, junta un fondo de emergencia de 3 meses de gastos.',
+ inputs:[['imp','Imprevisto',2000,'$'],['ahorro','Leo rellena su fondo con',200,'$ al mes'],['tasa','Interés de la tarjeta',3,'% mensual'],['min','Pago mínimo (del saldo con intereses)',4,'%'],['gastos','Tus gastos al mes (para tu meta)',1000,'$']],
+ calc(v){const b=deuda(v.imp,v.tasa,v.min,25,0),m=Math.ceil(v.imp/Math.max(v.ahorro,1));
+  const sa=[[0,v.imp]];for(let i=1;i<=m;i++)sa.push([i/12,Math.max(v.imp-v.ahorro*i,0)]);
+  return {a:[yrs(m),`Para rellenarlo · $0 de intereses`],b:[yrs(b.m),`Intereses: ${usd(b.I)}`,true],
+  verdict:`El imprevisto le cuesta a Nico <em>${usd(v.imp+b.I)}</em> en total. Tu meta de fondo: ${usd(v.gastos*3)} (3 meses de gastos).`,
+  sa,sb:b.pts,x:'Años',nicoRed:true,labels:['Leo: lo que falta rellenar','Nico: deuda']}}},
+{id:'comisiones',tab:'Comisiones',ep:'EP. 7',regla:5,
+ title:'¿Cuánto te cuesta la comisión de tu fondo?',
+ lead:'Mismo dinero y mismo mercado. Leo usa un fondo indexado barato; Nico, uno que cobra más cada año.',
+ rule:'Antes de invertir, mira la comisión. Inspirada en la regla 90/10 de Warren Buffett.',
+ inputs:[['aporte','Aporte mensual',200,'$'],['anos','Años invirtiendo',30,'años'],['mkt','Rendimiento del mercado',8,'% anual'],['ca','Comisión del fondo de Leo',0.04,'% anual'],['cb','Comisión del fondo de Nico',2,'% anual']],
+ check:['mix','Leo usa la regla 90/10 (10 % en bonos al 3 %)',true],
+ calc(v){const ra=v.mix?0.9*(v.mkt-v.ca)+0.1*3:v.mkt-v.ca,a=inv(v.aporte,ra,0,v.anos,v.anos),b=inv(v.aporte,v.mkt-v.cb,0,v.anos,v.anos);
+  return {a:[usd(a.v),`Rinde ${ra.toFixed(2).replace('.',',')} % al año`],b:[usd(b.v),`Rinde ${(v.mkt-v.cb).toFixed(2).replace('.',',')} % al año`],
+  verdict:a.v>=b.v?`<em>${usd(a.v-b.v)}</em> se van en comisiones en ${v.anos} años.`:`Con estas cifras Nico termina ${usd(b.v-a.v)} por delante.`,
+  sa:a.pts,sb:b.pts,x:'Años',nicoRed:false}}}
+];
+
+let tool=TOOLS[0],vals={};
+const load=()=>{try{return JSON.parse(localStorage.getItem('lvn-tools')||'{}')}catch(e){return {}}};
+const store=load();
+const save=()=>{try{store[tool.id]=vals;localStorage.setItem('lvn-tools',JSON.stringify(store))}catch(e){}};
+
+$('tabs').innerHTML=TOOLS.map(t=>`<a href="#${t.id}" id="tab-${t.id}">${t.tab}<span>${t.ep}</span></a>`).join('');
+
+function defaults(t){const d={};t.inputs.forEach(i=>d[i[0]]=i[2]);if(t.check)d[t.check[0]]=t.check[2];return d}
+
+function open(id){
+ tool=TOOLS.find(t=>t.id===id)||TOOLS[0];
+ vals=Object.assign(defaults(tool),store[tool.id]||{});
+ TOOLS.forEach(t=>{const a=$('tab-'+t.id);if(t===tool)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ $('title').textContent=tool.title;$('lead').textContent=tool.lead;
+ $('rn').textContent=`Regla Leo vs Nico ${tool.regla} · del ${tool.ep}`;$('rt').textContent=tool.rule;
+ document.title=tool.tab+' · Leo vs Nico';
+ $('form').innerHTML='<h2>Tus cifras</h2>'+tool.inputs.map(([k,l,,u])=>{const pre=u.startsWith('$');return `<label for="in-${tool.id}-${k}">${l}<span class="field">${pre?'<b>$</b>':''}<input type="number" inputmode="decimal" step="any" min="0" id="in-${tool.id}-${k}" data-k="${k}" value="${vals[k]}">${pre?(u.length>1?`<b>${u.slice(2)}</b>`:''):`<b>${u}</b>`}</span></label>`}).join('')
+  +(tool.check?`<label class="check"><input type="checkbox" id="in-${tool.id}-${tool.check[0]}" data-k="${tool.check[0]}" ${vals[tool.check[0]]?'checked':''}>${tool.check[1]}</label>`:'')
+  +`<div class="row"><button type="button" id="reset">Cifras del video</button><button type="button" class="gold" id="copy">Copiar enlace</button></div><p class="hint" id="note">Los valores iniciales son los del video.</p>`;
+ $('reset').onclick=()=>{vals=defaults(tool);delete store[tool.id];save();open(tool.id)};
+ $('copy').onclick=async()=>{const u=location.href.split('#')[0]+'#'+tool.id;try{await navigator.clipboard.writeText(u);$('note').textContent='Enlace copiado.'}catch(e){$('note').textContent=u}};
+ run();
+}
+
+$('form').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;vals[k]=e.target.type==='checkbox'?e.target.checked:(parseFloat(e.target.value)||0);save();run()});
+$('form').addEventListener('submit',e=>e.preventDefault());
+
+let last=null;
+function run(){
+ const r=tool.calc(vals);last=r;
+ $('aw').textContent='Leo';$('bw').textContent='Nico';
+ $('av').textContent=r.a[0];$('as').textContent=r.a[1];
+ $('bv').textContent=r.b[0];$('bs').textContent=r.b[1];$('bv').classList.toggle('red',!!r.b[2]);
+ $('verdict').innerHTML=r.verdict;
+ draw();
+}
+
+function draw(){
+ const svg=$('chart'),W=svg.clientWidth,H=svg.clientHeight;if(!last||!W)return;
+ const {sa,sb}=last,all=sa.concat(sb),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+ const x0=Math.min(...xs),x1=Math.max(...xs)||1,y1=Math.max(...ys)||1;
+ const L=8,R=W-70,T=14,B=H-30,sx=x=>L+(x-x0)/((x1-x0)||1)*(R-L),sy=y=>B-y/y1*(B-T);
+ const path=p=>p.map((q,i)=>(i?'L':'M')+sx(q[0]).toFixed(1)+' '+sy(q[1]).toFixed(1)).join('');
+ const nc=last.nicoRed?'#EF4444':'#ffffff',lab=last.labels||['Leo','Nico'];
+ const step=Math.max(1,Math.ceil((x1-x0)/(W<500?4:8)));
+ let ticks='';for(let t=Math.ceil(x0);t<=x1;t+=step)ticks+=`<line x1="${sx(t)}" x2="${sx(t)}" y1="${B}" y2="${B+5}" stroke="#666"/><text x="${sx(t)}" y="${B+20}" fill="#a3a3a3" font-size="13" text-anchor="middle">${t}</text>`;
+ const ea=sa[sa.length-1],eb=sb[sb.length-1];let ya=sy(ea[1]),yb=sy(eb[1]);if(Math.abs(ya-yb)<20){if(ya<=yb)yb=ya+20;else ya=yb+20}
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=`<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F59E0B" stop-opacity=".28"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/></linearGradient></defs>
+ <line x1="${L}" x2="${R}" y1="${B}" y2="${B}" stroke="#fff" stroke-width="2"/>${ticks}
+ <text x="${W-2}" y="${B+20}" fill="#a3a3a3" font-size="13" text-anchor="end">${last.x}</text>
+ <path d="${path(sa)}L${sx(ea[0])} ${B}L${sx(sa[0][0])} ${B}Z" fill="url(#ga)"/>
+ <path d="${path(sb)}" fill="none" stroke="${nc}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="${path(sa)}" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="${sx(ea[0])}" cy="${sy(ea[1])}" r="5" fill="#F59E0B"/><circle cx="${sx(eb[0])}" cy="${sy(eb[1])}" r="5" fill="${nc}"/>
+ <text x="${sx(ea[0])+10}" y="${ya+5}" fill="#F59E0B" font-size="14" font-weight="800">${lab[0].split(':')[0]}</text>
+ <text x="${sx(eb[0])+10}" y="${yb+5}" fill="${nc}" font-size="14" font-weight="800">${lab[1].split(':')[0]}</text>`;
+}
+const ro=new ResizeObserver(draw);ro.observe($('chart'));
+
+const route=()=>open((location.hash||'#interes').slice(1));
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
