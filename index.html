@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Herramientas Leo vs Nico</title>
-<meta name="claude:search" content="Calculadoras financieras gratuitas del canal Leo vs Nico: interés compuesto, pago mínimo de la tarjeta, gastos hormiga, fondo de emergencia, comisiones de fondos de inversión y vender en pánico. Cambias las cifras y ves en una gráfica cómo le va a Leo frente a Nico. Fondo negro con curvas doradas y blancas, al estilo de los videos.">
-<meta name="description" content="Calculadoras gratis de Leo vs Nico: interés compuesto, pago mínimo, gastos hormiga, fondo de emergencia, comisiones y vender en pánico.">
+<meta name="claude:search" content="Calculadoras financieras gratuitas del canal Leo vs Nico: interés compuesto, pago mínimo de la tarjeta, gastos hormiga, fondo de emergencia, comisiones de fondos de inversión, vender en pánico y págate primero. Cambias las cifras y ves en una gráfica cómo le va a Leo frente a Nico. Fondo negro con curvas doradas y blancas, al estilo de los videos.">
+<meta name="description" content="Calculadoras gratis de Leo vs Nico: interés compuesto, pago mínimo, gastos hormiga, fondo de emergencia, comisiones, vender en pánico y págate primero.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800;900&display=swap">
 <style>
@@ -186,6 +186,15 @@ const TOOLS=[
  calc(v){const ok=v.fin>v.ini,w=ok?v:{...v,fin:v.ini+1},a=caida(w,false),b=caida(w,true),dif=a.v-b.v;
   return {a:[usd(a.v),`Puso ${usd(a.puso)}`],b:[usd(b.v),`Puso ${usd(b.puso)}`],
   verdict:!ok?'La edad final tiene que ser mayor que la edad al empezar.':!b.sold?'Con estas cifras Nico no llega a vender, así que los dos terminan igual.':dif>=0?`Vender por miedo le cuesta a Nico <em>${usd(dif)}</em>.`:`Con estas cifras Nico termina ${usd(-dif)} por delante: la bolsa aún no se había recuperado a los ${v.fin}.`,
+  sa:a.pts,sb:b.pts,x:'Edad',nicoRed:false}}},
+{id:'primero',tab:'Págate primero',ep:'EP. 9',regla:7,
+ title:'¿Cuánto te cuesta ahorrar solo lo que sobra?',
+ lead:'Mismo sueldo. Leo aparta su parte al cobrar, antes de gastar; Nico paga todo e invierte lo que le queda.',
+ rule:'Págate primero: aparta el 10 % al cobrar. Inspirada en George S. Clason.',
+ inputs:[['sueldo','Sueldo al mes',1000,'$'],['pct','Leo aparta al cobrar',10,'% del sueldo'],['sobra','A Nico le sobra',20,'$ al mes'],['tasa','Rendimiento anual',8,'%'],['ini','Edad al empezar',30,'años'],['fin','Edad final',65,'años']],
+ calc(v){const ok=v.fin>v.ini,f=ok?v.fin:v.ini+1,l=v.sueldo*v.pct/100,a=inv(l,v.tasa,v.ini,f,f),b=inv(v.sobra,v.tasa,v.ini,f,f),dif=Math.round(a.v)-Math.round(b.v),n=12*(f-v.ini);
+  return {a:[usd(a.v),`Puso ${usd(l*n)} · ${usd(l)} al mes`],b:[usd(b.v),`Puso ${usd(v.sobra*n)} · ${usd(v.sobra)} al mes`],
+  verdict:!ok?'La edad final tiene que ser mayor que la edad al empezar.':dif>0?`Dejar el ahorro para el final le cuesta a Nico <em>${usd(dif)}</em>.`:dif<0?`Con estas cifras Nico termina ${usd(-dif)} por delante: le sobra más de lo que aparta Leo.`:'Con estas cifras los dos terminan igual.',
   sa:a.pts,sb:b.pts,x:'Edad',nicoRed:false}}}
 ];
 
