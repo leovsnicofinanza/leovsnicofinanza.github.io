@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Herramientas Leo vs Nico</title>
-<meta name="claude:search" content="Calculadoras financieras gratuitas del canal Leo vs Nico: interés compuesto, pago mínimo de la tarjeta, gastos hormiga, fondo de emergencia y comisiones de fondos de inversión. Cambias las cifras y ves en una gráfica cómo le va a Leo frente a Nico. Fondo negro con curvas doradas y blancas, al estilo de los videos.">
-<meta name="description" content="Calculadoras gratis de Leo vs Nico: interés compuesto, pago mínimo, gastos hormiga, fondo de emergencia y comisiones.">
+<meta name="claude:search" content="Calculadoras financieras gratuitas del canal Leo vs Nico: interés compuesto, pago mínimo de la tarjeta, gastos hormiga, fondo de emergencia, comisiones de fondos de inversión y vender en pánico. Cambias las cifras y ves en una gráfica cómo le va a Leo frente a Nico. Fondo negro con curvas doradas y blancas, al estilo de los videos.">
+<meta name="description" content="Calculadoras gratis de Leo vs Nico: interés compuesto, pago mínimo, gastos hormiga, fondo de emergencia, comisiones y vender en pánico.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800;900&display=swap">
 <style>
@@ -90,7 +90,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 
 <footer class="band">
  <div class="wrap">
-  <p>Contenido educativo, no es asesoría financiera. Las cifras están en dólares (USD) y usan rendimientos constantes solo para ilustrar: el mercado real sube y baja. Las comisiones, tasas y reglas de pago mínimo cambian según el banco y el país.</p>
+  <p>Contenido educativo, no es asesoría financiera. Las cifras están en dólares (USD) y usan rendimientos y caídas simplificados solo para ilustrar: el mercado real sube y baja. Las comisiones, tasas y reglas de pago mínimo cambian según el banco y el país.</p>
   <p>Leo y Nico son personajes de ficción del canal. Cada calculadora reproduce el cálculo de su video.</p>
  </div>
 </footer>
@@ -112,6 +112,19 @@ function deuda(B,tasa,minPct,piso,fijo){
  const r=tasa/100;let m=0,I=0;const pts=[[0,B]],first=fijo||Math.max(piso,B*(1+r)*minPct/100);
  while(B>0.005&&m<1200){const i=B*r,p=Math.min(B+i,fijo||Math.max(piso,(B+i)*minPct/100));if(p<=i&&!fijo&&false)break;B=B+i-p;I+=i;m++;if(m%3===0||B<=0.005)pts.push([m/12,Math.max(B,0)])}
  return {m,I,pts,first,never:m>=1200};
+}
+
+// caída de la bolsa: cae en 17 meses, se recupera en recA años y luego sigue creciendo (igual que en el video)
+function caida(v,vende){
+ const r=1+v.tasa/1200,N=Math.max(1,Math.round((v.fin-v.ini)*12)),pk=Math.max(0,Math.round((v.crisis-v.ini)*12)),F=17,R=Math.max(1,Math.round(v.recA*12)),d=Math.min(v.drop,95)/100,top=r**pk,low=top*(1-d);
+ const px=m=>m<=pk?r**m:m<=pk+F?top*(1-d*(m-pk)/F):m<=pk+F+R?low*(top/low)**((m-pk-F)/R):top*r**(m-pk-F-R);
+ let u=0,cash=0,out=false,sold=false,back=null;const pts=[];
+ for(let m=0;m<=N;m++){const P=px(m);
+  if(vende&&!sold&&d>0&&m>pk&&P<=top*(1-v.sell/100)+1e-9){cash=u*P;u=0;out=sold=true}
+  if(out&&m>pk+F&&P>=top*(1-1e-9)){u+=cash/P;cash=0;out=false;back=m}
+  if(m<N){if(out)cash+=v.aporte;else u+=v.aporte/P}
+  if(m%6===0||m===N)pts.push([v.ini+m/12,u*P+cash])}
+ return {v:pts[pts.length-1][1],pts,sold,back,puso:v.aporte*N};
 }
 
 const TOOLS=[
@@ -164,7 +177,16 @@ const TOOLS=[
  calc(v){const ra=v.mix?0.9*(v.mkt-v.ca)+0.1*3:v.mkt-v.ca,a=inv(v.aporte,ra,0,v.anos,v.anos),b=inv(v.aporte,v.mkt-v.cb,0,v.anos,v.anos);
   return {a:[usd(a.v),`Rinde ${ra.toFixed(2).replace('.',',')} % al año`],b:[usd(b.v),`Rinde ${(v.mkt-v.cb).toFixed(2).replace('.',',')} % al año`],
   verdict:a.v>=b.v?`<em>${usd(a.v-b.v)}</em> se van en comisiones en ${v.anos} años.`:`Con estas cifras Nico termina ${usd(b.v-a.v)} por delante.`,
-  sa:a.pts,sb:b.pts,x:'Años',nicoRed:false}}}
+  sa:a.pts,sb:b.pts,x:'Años',nicoRed:false}}},
+{id:'panico',tab:'Vender en pánico',ep:'EP. 8',regla:6,
+ title:'¿Cuánto te cuesta vender en pánico?',
+ lead:'La bolsa se desploma. Leo sigue invirtiendo; Nico vende con miedo y vuelve cuando el precio ya se recuperó.',
+ rule:'Si la bolsa cae, no vendas por miedo. Inspirada en Benjamin Graham.',
+ inputs:[['aporte','Aporte mensual',300,'$'],['tasa','Rendimiento anual fuera de la caída',8,'%'],['ini','Edad al empezar',30,'años'],['crisis','La bolsa cae a los',40,'años'],['drop','Caída total',50,'%'],['sell','Nico vende cuando ya cayó',40,'%'],['recA','Tarda en recuperarse',4,'años'],['fin','Edad final',60,'años']],
+ calc(v){const ok=v.fin>v.ini,w=ok?v:{...v,fin:v.ini+1},a=caida(w,false),b=caida(w,true),dif=a.v-b.v;
+  return {a:[usd(a.v),`Puso ${usd(a.puso)}`],b:[usd(b.v),`Puso ${usd(b.puso)}`],
+  verdict:!ok?'La edad final tiene que ser mayor que la edad al empezar.':!b.sold?'Con estas cifras Nico no llega a vender, así que los dos terminan igual.':dif>=0?`Vender por miedo le cuesta a Nico <em>${usd(dif)}</em>.`:`Con estas cifras Nico termina ${usd(-dif)} por delante: la bolsa aún no se había recuperado a los ${v.fin}.`,
+  sa:a.pts,sb:b.pts,x:'Edad',nicoRed:false}}}
 ];
 
 let tool=TOOLS[0],vals={};
